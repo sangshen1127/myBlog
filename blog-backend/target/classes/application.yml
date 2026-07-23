@@ -1,0 +1,61 @@
+# ============================================================
+# Spring Boot 全局配置文件（开发环境）
+# 生产环境配置见 application-prod.yml
+# ============================================================
+
+spring:
+  # 激活的配置环境（dev=开发, prod=生产）
+  profiles:
+    active: dev
+
+  # ========== MySQL 数据库连接 ==========
+  datasource:
+    # JDBC 连接 URL
+    # jdbc:mysql://主机:端口/数据库名?参数1&参数2...
+    # useUnicode + characterEncoding → 支持中文
+    # serverTimezone → 时区设为上海
+    # createDatabaseIfNotExist → 自动创建数据库（开发环境方便）
+    url: jdbc:mysql://localhost:3306/blog?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver  # MySQL 8.x 驱动类
+
+  # ========== Redis 连接 ==========
+  data:
+    redis:
+      host: localhost  # Redis 服务器地址
+      port: 6379       # Redis 默认端口
+
+  # ========== 文件上传限制 ==========
+  servlet:
+    multipart:
+      max-file-size: 10MB     # 单个文件最大 10MB
+      max-request-size: 20MB  # 单次请求总大小最大 20MB（允许一次传多个文件）
+
+# ========== MyBatis-Plus 配置 ==========
+mybatis-plus:
+  configuration:
+    # 驼峰转下划线：Java 的 articleId → 数据库的 article_id（自动转换）
+    map-underscore-to-camel-case: true
+    # 开发时在控制台打印所有 SQL 语句（便于调试，生产环境需关闭）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto  # 主键自增
+      # 逻辑删除配置（假删除：只是标记 deleted=1，数据还在数据库里）
+      logic-delete-field: deleted
+      logic-delete-value: 1        # 已删除
+      logic-not-delete-value: 0    # 未删除
+
+# ========== 博客自定义配置 ==========
+blog:
+  # JWT 配置
+  jwt:
+    # 密钥：在生产环境必须换成又长又随机又保密的字符串！
+    secret: your-jwt-secret-key-change-in-production-2024-anime-blog
+    # Token 有效期：604800 秒 = 7 天
+    expiration: 604800
+
+# 文件上传保存路径（开发环境用本地路径，生产环境改成 Docker 容器内路径）
+upload:
+  path: D:/vibe Coding/blog-backend/uploads/

@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局基础样式 */
+body {
+  font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  min-height: 100vh;
+}
+
+/* 萌系卡片 */
+.card-anime {
+  @apply bg-white dark:bg-card-dark rounded-card shadow-lg;
+  box-shadow: 0 4px 16px rgba(255, 107, 157, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-anime:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(255, 107, 157, 0.2);
+}
+
+/* 页面切换动效 */
+.page-enter-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #FF8EB8;
+  border-radius: 3px;
+}
+
+/* Markdown内容样式 */
+.markdown-body h1 { @apply text-2xl font-bold mt-8 mb-4; }
+.markdown-body h2 { @apply text-xl font-bold mt-6 mb-3; }
+.markdown-body h3 { @apply text-lg font-bold mt-4 mb-2; }
+.markdown-body p { @apply my-3 leading-relaxed; }
+.markdown-body ul { @apply list-disc pl-6 my-3; }
+.markdown-body ol { @apply list-decimal pl-6 my-3; }
+.markdown-body code { @apply bg-pink-50 dark:bg-gray-700 px-1.5 py-0.5 rounded text-sm text-pink-600 dark:text-pink-300; }
+.markdown-body pre code { @apply block bg-gray-900 dark:bg-gray-800 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm; }
+.markdown-body blockquote { @apply border-l-4 border-pink-400 pl-4 my-3 italic text-gray-600 dark:text-gray-400; }
+.markdown-body img { @apply max-w-full rounded-lg my-4; }
+.markdown-body a { @apply text-pink-500 hover:text-pink-600 underline; }
+.markdown-body table { @apply w-full border-collapse my-4; }
+.markdown-body th { @apply border border-gray-300 dark:border-gray-600 px-3 py-2 bg-pink-50 dark:bg-gray-700 font-medium; }
+.markdown-body td { @apply border border-gray-300 dark:border-gray-600 px-3 py-2; }
